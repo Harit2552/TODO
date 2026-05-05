@@ -1,0 +1,179 @@
+Here are the **most important functions of a Mongoose model** (clean + interview-ready + practical 👇)
+
+---
+
+# 🚀 What is a Mongoose Model?
+
+A **model** (like your `Task`) is used to interact with MongoDB collections.
+
+```js
+const Task = mongoose.model("Task", taskSchema);
+```
+
+---
+
+# 🔥 1. Create (Insert Data)
+
+### ➤ `create()`
+
+```js
+await Task.create({ title: "Learn Node", status: "pending" });
+```
+
+### ➤ `save()`
+
+```js
+const task = new Task({ title: "Learn JS" });
+await task.save();
+```
+
+👉 Difference:
+
+* `create()` → shortcut
+* `save()` → manual control
+
+---
+
+# 🔍 2. Read (Fetch Data)
+
+### ➤ `find()`
+
+```js
+await Task.find(); // all tasks
+```
+
+### ➤ `findOne()`
+
+```js
+await Task.findOne({ status: "pending" });
+```
+
+### ➤ `findById()`
+
+```js
+await Task.findById("id_here");
+```
+
+---
+
+# ✏️ 3. Update
+
+### ➤ `updateOne()`
+
+```js
+await Task.updateOne({ _id: id }, { status: "completed" });
+```
+
+### ➤ `updateMany()`
+
+```js
+await Task.updateMany({ status: "pending" }, { status: "completed" });
+```
+
+### ➤ `findByIdAndUpdate()`
+
+```js
+await Task.findByIdAndUpdate(id, { status: "completed" }, { new: true });
+```
+
+👉 `{ new: true }` → returns updated document
+
+---
+
+# ❌ 4. Delete
+
+### ➤ `deleteOne()`
+
+```js
+await Task.deleteOne({ _id: id });
+```
+
+### ➤ `deleteMany()`
+
+```js
+await Task.deleteMany({ status: "completed" });
+```
+
+### ➤ `findByIdAndDelete()`
+
+```js
+await Task.findByIdAndDelete(id);
+```
+
+---
+
+# 🔥 5. Query Helpers (Very Useful)
+
+### ➤ `sort()`
+
+```js
+await Task.find().sort({ createdAt: -1 });
+```
+
+### ➤ `limit()`
+
+```js
+await Task.find().limit(5);
+```
+
+### ➤ `skip()` (pagination)
+
+```js
+await Task.find().skip(10).limit(5);
+```
+
+---
+
+# ⚡ 6. Count
+
+```js
+await Task.countDocuments({ status: "pending" });
+```
+
+---
+
+# 💡 7. Exists (fast check)
+
+```js
+await Task.exists({ title: "Learn Node" });
+```
+
+---
+
+# 🧠 Interview Summary (important)
+
+If interviewer asks:
+
+👉 “Main functions of mongoose model?”
+
+Say:
+
+> Create → `create`, `save`
+> Read → `find`, `findOne`, `findById`
+> Update → `updateOne`, `findByIdAndUpdate`
+> Delete → `deleteOne`, `findByIdAndDelete`
+
+---
+
+# ⚠️ Pro Tips (you should remember)
+
+* Always use `try-catch` with async
+
+* Prefer:
+
+  ```js
+  findByIdAndUpdate()
+  ```
+
+  over manual update
+
+* Use `{ new: true }` in update
+
+---
+
+If you want next level 🔥
+I can teach:
+👉 Mongoose middleware (hooks)
+👉 Validation
+👉 Populate (very important interview topic)
+👉 Schema design (real-world apps)
